@@ -105,10 +105,10 @@ class FormatModes(unittest.TestCase):
         clean = {"GG_COLOR": "", "GG_TEXT_COLOR": ""}
         result = invoke("--box", "--force-color", "hi", env=clean)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertNotIn(b"\x1b[", result.stdout)
+        self.assertIn(b"\x1b[37m", result.stdout)
         result = invoke("--table", "--force-color", "--header", "A", data=b"x\n", env=clean)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertNotIn(b"\x1b[", result.stdout)
+        self.assertIn(b"\x1b[37m", result.stdout)
         result = invoke("--box", "--force-color", "--color", "blue", "--text-color", "yellow",
                         "hi", env={"GG_COLOR": "red", "GG_TEXT_COLOR": "green"})
         self.assertIn(b"\x1b[34m", result.stdout)

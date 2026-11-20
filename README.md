@@ -52,7 +52,7 @@ gg --box "WARNING"
 PowerShell resolves aliases and functions before external scripts. If direct `gg` does not resolve `gg.ps1` on your PATH, activate it in the current session with `. "$HOME\.local\bin\.gg-divider-ps\activate.ps1" -Name gg`. Use `-Command vv` for the alternative. `-CheckNames` reports conflicts. Reinstalling or updating while GG's own alias is active is allowed only when the alias points to GG's owned launcher; foreign aliases, functions, commands, and files still block installation. The installer never edits the PowerShell profile. Add the PATH or activation line to your own profile only if desired. `& .\install.ps1 -Command gg -Uninstall` removes only its owned launcher. Each invocation pins one `version.*` directory containing `gg-ps.ps1` and `gg-format.exe`; updates atomically switch `current` and retain old releases for existing readers.
 
 Windows Console Host uses VT colors when `GetConsoleMode` and `SetConsoleMode` confirm support. Interactive Unicode goes through `WriteConsoleW`; redirected stdout and stderr retain UTF-8 bytes. `NO_COLOR` disables automatic colors, `--force-color` colors redirected output, and `--no-color` takes precedence.
-Borders and text default to `default` in Bash, PowerShell, and Rust: they inherit the terminal foreground, including on dark blue and light backgrounds. Set `GG_COLOR` or `GG_TEXT_COLOR`, or pass `--color` or `--text-color`, to choose explicit colors. `--force-color` permits requested ANSI colors in redirected output but does not add ANSI codes when both colors are `default`.
+Borders default to `white` and text defaults to `default` (the terminal foreground) in Bash, PowerShell, and Rust. Set `GG_COLOR` or `GG_TEXT_COLOR`, or pass `--color` or `--text-color`, to choose colors. Use `--color default` to inherit the terminal foreground for borders. `--force-color` permits ANSI colors in redirected output.
 
 PowerShell 5.1 sends text pipeline values through an explicit UTF-8 .NET stream. When starting `pwsh -File gg.ps1` from a non-PowerShell host with raw redirected Unicode bytes, that host's console input encoding may corrupt the data before the script sees it; use a PowerShell text pipeline with UTF-8 host input for this case. This direct raw-byte path is **NOT VERIFIED** across console encodings.
 
@@ -164,7 +164,7 @@ Colors: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`, `
 | Variable | Default | Matching option |
 | --- | --- | --- |
 | `GG_STYLE` | `double` | `--style` |
-| `GG_COLOR` | `default` | `--color` |
+| `GG_COLOR` | `white` | `--color` |
 | `GG_TEXT_COLOR` | `default` | `--text-color` |
 | `GG_WIDTH` | Automatic | `--width` |
 | `GG_ALIGN` | `center` | `--align` |

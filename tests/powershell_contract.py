@@ -134,8 +134,8 @@ class PowerShellContract(unittest.TestCase):
             clean_env.pop("GG_COLOR", None)
             clean_env.pop("GG_TEXT_COLOR", None)
             for options, overrides, expected in (
-                (["--width", "12", "CAT", "--force-color"], {}, b""),
-                (["--box", "--width", "12", "BOX", "--force-color"], {}, b""),
+                (["--width", "12", "CAT", "--force-color"], {}, b"\x1b[37m"),
+                (["--box", "--width", "12", "BOX", "--force-color"], {}, b"\x1b[37m"),
                 (["--width", "12", "CAT", "--force-color", "--color", "magenta",
                   "--text-color", "cyan"], {}, b"\x1b[35m"),
                 (["--box", "--width", "12", "BOX", "--force-color",
@@ -151,8 +151,9 @@ class PowerShellContract(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     if expected:
                         self.assertIn(expected, result.stdout)
-                        self.assertIn(b"\x1b[36m" if expected == b"\x1b[35m" else
-                                      b"\x1b[32m", result.stdout)
+                        if expected in (b"\x1b[35m", b"\x1b[31m"):
+                            self.assertIn(b"\x1b[36m" if expected == b"\x1b[35m" else
+                                          b"\x1b[32m", result.stdout)
                     else:
                         self.assertNotIn(b"\x1b[", result.stdout)
 
@@ -215,7 +216,7 @@ class PowerShellContract(unittest.TestCase):
                     self.assertEqual(result.stdout.replace(b"\r\n", b"\n"), expected)
                     self.assertNotIn(b"\x1b[", result.stdout)
             for arguments, colored in (([], False), (["--no-color"], False),
-                                       (["--force-color"], False),
+                                       (["--force-color"], True),
                                        (["--force-color", "--color", "red"], True),
                                        (["--force-color", "--color", "red", "--no-color"], False)):
                 with self.subTest(shell=shell, arguments=arguments):
@@ -226,7 +227,7 @@ class PowerShellContract(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertIn("╔".encode(), result.stdout)
                     self.assertEqual(b"\x1b[" in result.stdout, colored)
-            for arguments, colored in (([], False), (["--force-color"], False),
+            for arguments, colored in (([], False), (["--force-color"], True),
                                        (["--force-color", "--color", "red"], True),
                                        (["--force-color", "--color", "red", "--no-color"], False)):
                 with self.subTest(shell=shell, divider=arguments):

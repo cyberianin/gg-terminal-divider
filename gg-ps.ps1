@@ -207,7 +207,7 @@ if ($mode) {
 
 # Existing divider semantics kept in a native PowerShell fast path.
 $style = if ($env:GG_STYLE) { $env:GG_STYLE } else { 'double' }
-$color = if ($env:GG_COLOR) { $env:GG_COLOR } else { 'default' }
+$color = if ($env:GG_COLOR) { $env:GG_COLOR } else { 'white' }
 $textColor = if ($env:GG_TEXT_COLOR) { $env:GG_TEXT_COLOR } else { 'default' }
 $layout = if ($env:GG_LAYOUT) { $env:GG_LAYOUT } else { 'box' }
 $align = if ($env:GG_ALIGN) { $env:GG_ALIGN } else { 'center' }

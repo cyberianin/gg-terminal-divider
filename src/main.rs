@@ -163,7 +163,7 @@ fn color(value: &str) -> Result<String, String> {
 fn parse(args: &[String], guard: &mut ConsoleModeRestore) -> Result<Cli, String> {
     let mut mode = String::new();
     let mut style = env_default("GG_STYLE", "double");
-    let mut border_color = env_default("GG_COLOR", "default");
+    let mut border_color = env_default("GG_COLOR", "white");
     let mut text_color = env_default("GG_TEXT_COLOR", "default");
     let mut width_raw = env_default("GG_WIDTH", "");
     let mut align_raw = env_default("GG_ALIGN", "left");

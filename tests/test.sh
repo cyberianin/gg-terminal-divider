@@ -100,7 +100,7 @@ done
 [[ $(bash "$test_root/gg" --width 8 --char ab --no-color) == $'\nabababab' ]] || fail pattern
 [[ $(bash "$test_root/gg" --width 24 --color red --force-color STATUS) == *$'\033[31m'* ]] || fail color
 default_output=$(env -u GG_COLOR -u GG_TEXT_COLOR bash "$test_root/gg" --width 24 --force-color STATUS)
-[[ $default_output != *$'\033['* ]] || fail default-foreground
+[[ $default_output == *$'\033[37m'* ]] || fail default-white
 explicit_output=$(GG_COLOR=red GG_TEXT_COLOR=green bash "$test_root/gg" --width 24 --force-color STATUS)
 [[ $explicit_output == *$'\033[31m'* && $explicit_output == *$'\033[32m'* ]] || fail environment-colors
 override_output=$(GG_COLOR=red GG_TEXT_COLOR=green bash "$test_root/gg" --width 24 --force-color --color blue --text-color yellow STATUS)

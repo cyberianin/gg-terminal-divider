@@ -46,7 +46,7 @@ _gg_generate() {
     fi
     local LC_ALL=C.UTF-8
     local style=${GG_STYLE:-double} pattern='' custom=0
-    local color=${GG_COLOR:-default} text_color=${GG_TEXT_COLOR:-default}
+    local color=${GG_COLOR:-white} text_color=${GG_TEXT_COLOR:-default}
     local layout=${GG_LAYOUT:-box} align=${GG_ALIGN:-center} width=${GG_WIDTH:-}
     local title='' explicit=0 no_color=0 force_color=0 option value glyph
     local -a words=()
@@ -60,7 +60,7 @@ Usage: gg [options] [text]
   -t, --text TEXT         Title (alternative to positional text)
   -s, --style STYLE       double | single | heavy | dashed | dotted | ascii
   -c, --char PATTERN      Custom pattern (1..16 narrow characters)
-      --color COLOR       Separator color (default: terminal foreground)
+      --color COLOR       Separator color (default: white)
       --text-color COLOR  Title color (default: terminal foreground)
   -w, --width N           Width (8..500; automatic width capped at 120)
   -a, --align ALIGN       left | center | right
