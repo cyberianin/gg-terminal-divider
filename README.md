@@ -209,4 +209,4 @@ Run `bash tests/benchmark.sh 100` for three samples of 100 executable/function c
 
 GG is licensed under the standard [MIT License](LICENSE), copyright (c) 2026 cyberianin. The MIT License permits use, modification, distribution, and sale of copies, subject to retaining its copyright and permission notices. This includes use in commercial organizations and production infrastructure. Rust dependencies retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-Issues and pull requests are welcome. Contact the maintainer through [GitHub Issues](https://github.com/cyberianin/gg-terminal-divider/issues).
+Issues and pull requests are welcome. Contact the maintainer ([cyberianin](https://github.com/cyberianin)) through [GitHub Issues](https://github.com/cyberianin/gg-terminal-divider/issues).

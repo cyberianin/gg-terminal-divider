@@ -1,5 +1,7 @@
 # GG — Gorgeous Gaps
 
+Текущая версия: [1.1.1](https://github.com/cyberianin/gg-terminal-divider/releases/tag/v1.1.1). Автор: [cyberianin](https://github.com/cyberianin).
+
 **Разделители, текстовые рамки и TSV-таблицы для Bash и PowerShell.** Версия **1.1.1**. [English README](README.md).
 
 Функции 1.1.0 вошли в `main`, но не публиковались как GitHub Release. Список опубликованных версий находится на [странице GitHub Releases](https://github.com/cyberianin/gg-terminal-divider/releases).
